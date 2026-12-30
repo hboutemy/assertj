@@ -1,0 +1,7 @@
+<extensions xmlns="http://maven.apache.org/EXTENSIONS/1.2.0">
+  <extension>
+    <groupId>io.github.mvn-perf</groupId>
+    <artifactId>mvn-lens-extension</artifactId>
+    <version>1.0.0-alpha-1</version>
+  </extension>
+</extensions>

@@ -40,6 +40,12 @@ jobs:
         if: success() || failure() # always run even if the previous step fails
         with:
           report_paths: '**/target/surefire-reports/TEST-*.xml'
+      - name: Archive mvnlens report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mvn-lens-${{ matrix.os }}.html
+          path: "target/mvnlens/report.html"
 
   java-oracle:
 
@@ -62,6 +68,12 @@ jobs:
       - uses: testlens-app/setup-testlens@6b98511ce1346c7bf3edb23404008bfe57323c37 # v1.10.2
       - name: Test
         run: ./mvnw $MAVEN_ARGS verify
+      - name: Archive mvnlens report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mvn-lens-java-${{ matrix.java }}.html
+          path: "target/mvnlens/report.html"
 
   groovy:
 
@@ -84,6 +96,12 @@ jobs:
       - uses: testlens-app/setup-testlens@6b98511ce1346c7bf3edb23404008bfe57323c37 # v1.10.2
       - name: Test
         run: ./mvnw $MAVEN_ARGS -pl assertj-tests/assertj-integration-tests/assertj-core-groovy -am -Dgroovy.version=${{ matrix.groovy }} verify
+      - name: Archive mvnlens report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mvn-lens-groovy-${{ matrix.groovy }}.html
+          path: "target/mvnlens/report.html"
 
   kotlin:
 
@@ -106,6 +124,12 @@ jobs:
       - uses: testlens-app/setup-testlens@6b98511ce1346c7bf3edb23404008bfe57323c37 # v1.10.2
       - name: Test
         run: ./mvnw $MAVEN_ARGS -pl assertj-tests/assertj-integration-tests/assertj-core-kotlin -am -Dkotlin.version=${{ matrix.kotlin }} verify
+      - name: Archive mvnlens report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mvn-lens-kotlin-${{ matrix.kotlin }}.html
+          path: "target/mvnlens/report.html"
 
   documentation:
 
@@ -132,6 +156,12 @@ jobs:
           name: docs
           if-no-files-found: error
           path: assertj-*/target/site
+      - name: Archive mvnlens report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mvn-lens-documentation.html
+          path: "target/mvnlens/report.html"
 
   sonar:
 
